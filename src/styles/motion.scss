@@ -1,0 +1,67 @@
+// Everything that moves by itself. None of it runs when a visitor has asked for less motion.
+@media (prefers-reduced-motion: no-preference) {
+  .header { animation: drop-in 0.6s ease-out backwards; }
+
+  // First screen: the headline types itself, then the text and the arrow come in.
+  .hero {
+    .typed { --wait: 0.1s; }
+    p { animation: fade-in 0.8s 1.4s ease-out backwards; }
+    svg { animation: drop-in 0.8s 1.9s ease-out backwards; }
+    .hero-scroll-text { animation: fade-in 0.8s 1.9s ease-out backwards; }
+  }
+  .hero.is-still { p, svg, .hero-scroll-text { animation: none; } }
+
+  // Titles, pictures and texts fade in when they come into view.
+  h2.reveal, .figure.reveal, .reveal > .card-image { transition: opacity 0.8s ease-out; }
+  .reveal > .card-text { transition: opacity 0.8s 0.2s ease-out; }
+  .reveal:not(.is-visible) {
+    &:is(h2, .figure), > .card-image, > .card-text { opacity: 0; }
+  }
+
+  // Typing: every letter is there from the start and only becomes visible, with a cursor behind it.
+  .typed:not(.is-visible) .letter { visibility: hidden; }
+  .typed.is-visible:not(.is-done), .lines.is-near a:hover, .lines a:focus-visible {
+    .letter { animation: letter 1ms calc(var(--wait, 0ms) + var(--i) * var(--key)) backwards; }
+    .letter::after {
+      content: '';
+      position: absolute;
+      inset: 0.1em auto 0.1em 100%;
+      width: max(2px, 0.055em);
+      background: var(--text);
+      opacity: 0;
+      animation: here calc(var(--key) * var(--hold, 1)) calc(var(--wait, 0ms) + var(--i) * var(--key)) steps(1);
+    }
+    .letter.last::after { animation: blink 0.7s calc(var(--wait, 0ms) + var(--i) * var(--key)) steps(1) 3; }
+  }
+
+  .lines {
+    animation: fade-in 0.8s 1s ease-out backwards;
+
+    &.is-later { animation: fade-in 0.4s 0.3s ease-out backwards; }
+    a { transition: height 0.2s ease-out; }
+    ul { transition: transform 0.2s ease-out; }
+    i { transition: background 0.15s; }
+  }
+
+  .next-button {
+    transition: opacity 0.25s, visibility 0.25s;
+
+    svg { transition: transform 0.3s; }
+    span { transition: max-width 0.4s ease, padding 0.4s ease, opacity 0.25s; }
+  }
+
+  .bottom { transition: bottom 0.4s ease-out; }
+  .contact-strip-bar span { animation: run 12s linear infinite; }
+  .contact-strip.is-shown .contact-strip-bar span { animation-play-state: paused; }
+
+  .journey li:hover .roll > span { transform: translateY(-100%); }
+  .journey li:hover .roll > .roll-copy { transform: none; }
+  .roll > span { display: block; transition: transform 0.5s ease; }
+}
+
+@keyframes drop-in { from { opacity: 0; transform: translateY(-50px); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes run { to { transform: translateX(-100%); } }
+@keyframes letter { from { visibility: hidden; } }
+@keyframes here { from, to { opacity: 1; } }
+@keyframes blink { 0% { opacity: 1; } 50%, 100% { opacity: 0; } }

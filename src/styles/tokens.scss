@@ -1,0 +1,32 @@
+:root {
+  --back: #ffffff;
+  --surface: #f5f5f5;
+  --line: #d9d9d9;
+  --text: #111111;
+  --text-quiet: #5c5c5c;
+  --headline-quiet: #767676;
+
+  --font: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --size-hero: clamp(2.125rem, 4.5vw, 3.25rem);
+  --size-h2: clamp(1.75rem, 3vw, 2.25rem);
+  --size-h3: clamp(1.25rem, 2vw, 1.5rem);
+  --size-lead: clamp(1.125rem, 1.6vw, 1.375rem);
+
+  --header-height: 3.5rem;
+  --strip-height: 2.25rem;
+  // What is left of the window between the menu and the contact line.
+  --screen: calc(100vh - var(--header-height) - var(--strip-height));
+
+  --page: 64rem;
+  --gutter: clamp(1.5rem, 8vw, 6rem);
+  // The space on both sides that lines something as wide as the window up with the text.
+  --margin: max(var(--gutter), calc((100% - var(--page)) / 2 + var(--gutter)));
+
+  // Time per letter when a title types itself. KEY in Typed.tsx is the same number.
+  --key: 24ms;
+}
+
+// On phones, 100vh ignores the bars of the browser.
+@supports (height: 100svh) {
+  :root { --screen: calc(100svh - var(--header-height) - var(--strip-height)); }
+}

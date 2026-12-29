@@ -1,0 +1,12 @@
+{
+  "cases": {
+    "policy": true,
+    "cohort": true,
+    "designSystem": true,
+    "community": false
+  },
+  "sections": {
+    "communityLine": true,
+    "codingProjects": false
+  }
+}

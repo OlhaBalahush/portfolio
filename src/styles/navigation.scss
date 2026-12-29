@@ -1,0 +1,123 @@
+// The lines on the left and the round button on the right. They need a mouse and room for them.
+// On phones and tablets people simply scroll.
+.lines, .next-button { display: none; }
+
+@media (hover: hover) and (min-width: 801px) {
+  .lines { display: block; }
+  .next-button { display: flex; }
+}
+
+.lines {
+  --row: 10px;
+  // The line that stays in place while the others spread out: the one in the middle, or the one under the mouse.
+  --still: calc((var(--count) - 1) / 2);
+  position: fixed;
+  z-index: 9;
+  left: 0;
+  // Centred between the menu and the contact line.
+  top: calc(50% + 0.625rem - var(--count) * 5px);
+
+  ul { margin: 0; padding: 0; list-style: none; }
+
+  a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: max-content;
+    min-width: min(3rem, var(--gutter));
+    height: var(--row);
+    padding-left: 1.25rem;
+    color: var(--text);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    text-decoration: none;
+  }
+
+  i { flex: none; width: 16px; height: 2px; border-radius: 1px; background: #949494; }
+  a[aria-current] i { background: var(--text); }
+
+  .is-part {
+    padding-left: calc(1.25rem + 8px);
+
+    i { width: 8px; }
+  }
+
+  // Mouse or keyboard on it: every line gets 24px, and the line under the mouse stays where it was.
+  &.is-near, &:has(:focus-visible) {
+    --row: 24px;
+
+    ul { transform: translateY(calc((var(--still) + 0.5) * -14px)); }
+  }
+
+  a:focus-visible { outline: 0; }
+  a:focus-visible::before {
+    content: '';
+    position: absolute;
+    inset: 0 -0.625rem 0 0.625rem;
+    border-radius: 4px;
+    outline: 3px solid var(--text);
+  }
+}
+
+.lines-name {
+  display: grid;
+  grid-template-columns: 0fr;
+  overflow: hidden;
+  background: var(--back);
+
+  > span { min-width: 0; white-space: nowrap; }
+
+  .lines.is-near a:hover &, .lines a:focus-visible & {
+    grid-template-columns: 1fr;
+    overflow: visible;
+    box-shadow: 0 0 0 0.25rem var(--back);
+    // The area of a line ends at 48px and the round cursor reaches 16px further,
+    // so a name that starts at 64px is never covered.
+    margin-left: 1.75rem;
+  }
+}
+
+.lines.is-near a:hover i, .lines a:focus-visible i { background: var(--text); }
+
+// It sits on top of the contact line and moves up with it.
+.next-button {
+  position: absolute;
+  right: clamp(0.5rem, calc(var(--gutter) - 3.5rem), 1.25rem);
+  bottom: calc(100% + 1rem);
+  flex-direction: row-reverse;
+  align-items: center;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: var(--text);
+  box-shadow: 0 0 0 3px var(--back), 0 4px 16px rgba(0, 0, 0, 0.2);
+  color: var(--back);
+  font: 600 0.9375rem/1 var(--font);
+  white-space: nowrap;
+  cursor: pointer;
+
+  // The ring shows how much is read.
+  i {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 2px solid var(--text);
+    border-radius: 50%;
+    background: conic-gradient(var(--back) var(--progress, 0%), #666 0);
+  }
+  i::before { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: var(--text); }
+  svg { position: relative; width: 1rem; }
+  span { overflow: hidden; max-width: 0; line-height: 1.5; opacity: 0; }
+
+  &.is-end svg { transform: rotate(180deg); }
+  &.is-hidden { opacity: 0; visibility: hidden; }
+  &.is-open span, &:hover span, &:focus-visible span {
+    max-width: 15rem;
+    padding: 0 0.375rem 0 1.125rem;
+    opacity: 1;
+  }
+}
